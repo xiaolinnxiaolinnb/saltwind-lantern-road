@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwind — The Lantern Road</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<div id="hud">
+  <div id="title-card">
+    <div id="game-title">SALTWIND</div>
+    <div id="game-subtitle">The Lantern Road · an open-world errand</div>
+    <div id="clock">☀ Morning · Day 1</div>
+  </div>
+
+  <div id="quest-card">
+    <div id="quest-kicker">✦ CURRENT TASK</div>
+    <div id="quest-title">Wake at Gullhaven Harbor</div>
+    <div id="quest-body">Find Keeper Mara by the blue-roofed harbor house.</div>
+    <div id="quest-progress"></div>
+    <div id="quest-distance"></div>
+  </div>
+
+  <div id="stats-card">
+    <span id="stat-coins">◉ 0 shells</span>
+    <span id="stat-shards">◆ 0/3 shards</span>
+    <span id="stat-mode"> On foot</span>
+    <div id="stamina-wrap"><div id="stamina-bar"></div></div>
+  </div>
+
+  <canvas id="minimap" width="248" height="180"></canvas>
+  <div id="minimap-label">ARCHIPELAGO MAP · M for full map</div>
+
+  <div id="toast"></div>
+  <div id="prompt"></div>
+
+  <div id="controls-card">
+    <b>WASD / Arrows</b> move &nbsp;·&nbsp; <b>Shift</b> sprint &nbsp;·&nbsp; <b>E</b> talk / collect
+    &nbsp;·&nbsp; <b>F</b> enter sail-cart &nbsp;·&nbsp; <b>Mouse</b> aim lantern
+    &nbsp;·&nbsp; <b>Wheel</b> zoom &nbsp;·&nbsp; <b>M</b> map &nbsp;·&nbsp; <b>N</b> day/night
+  </div>
+
+  <div id="bigmap-wrap" class="hidden">
+    <canvas id="bigmap" width="980" height="700"></canvas>
+    <div id="bigmap-caption">The Saltwind Archipelago — follow the amber lantern route. Press M to close.</div>
+  </div>
+
+  <div id="start-screen">
+    <div id="start-panel">
+      <div id="start-kicker">A COMPLETE OPEN-WORLD GAME · OFFLINE · KEYBOARD + MOUSE</div>
+      <h1>SALTWIND</h1>
+      <h2>The Lantern Road</h2>
+      <p>Cross a living archipelago on foot and by sail-cart. Follow the amber route
+         from Gullhaven Harbor to the windmills, the lighthouse and the night market —
+         relight the road before the festival begins.</p>
+      <div id="start-features">
+        <span> Full map &amp; route</span><span>✦ 5-stage quest</span>
+        <span> Drivable sail-cart</span><span> Day / night cycle</span>
+      </div>
+      <button id="start-button">▶ &nbsp;Begin the journey</button>
+      <div id="start-keys">WASD move · E interact · F drive · Shift sprint · M map</div>
+    </div>
+  </div>
+
+  <div id="win-screen" class="hidden">
+    <div id="win-panel">
+      <div id="win-kicker">✦ THE LANTERN ROAD IS LIT ✦</div>
+      <h1>Festival Night</h1>
+      <p id="win-summary"></p>
+      <button id="win-button">Keep exploring the archipelago</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/world.js"></script>
+<script src="src/quests.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
